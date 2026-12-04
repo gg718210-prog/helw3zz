@@ -28,8 +28,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.15; }
 .brand small { display: block; font-size: .81rem; color: #dec2bf; margin-top: .2rem; }
 .monogram { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; border: 1px solid #e6bca488; border-radius: 50%; font: .9rem var(--display); color: var(--accent); }
 .header nav { display: flex; gap: clamp(1.05rem, 3vw, 2.75rem); }
-.header nav a, .footer-inner > a:last-child { text-decoration: none; font-size: .92rem; }
-.header nav a:hover, .footer-inner > a:last-child:hover { text-decoration: underline; text-underline-offset: .3em; }
+.header nav a { text-decoration: none; font-size: .92rem; }
+.header nav a:hover { color: var(--accent); }
 .footer-documents { background: #efdfd8; color: var(--wine); }
 .footer-documents-text { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .55rem 1.15rem; padding-block: .9rem; font-size: .875rem; line-height: 1.45; }
 
@@ -38,6 +38,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.15; }
 .button-outline:hover { background: #ffffff19; }
 .button-light { color: var(--wine); background: var(--accent); }
 .button-light:hover { background: #fff0e4; }
+.back-to-top { gap: .55rem; padding-inline: 1rem; }
+.back-to-top span { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--wine); color: var(--accent); line-height: 1; }
+.back-to-top:focus-visible { outline-color: var(--accent); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .header nav a, .header .button, .back-to-top { transition: transform .22s ease-out, color .22s ease-out, background-color .22s ease-out; }
+  .header nav a:hover, .header .button:hover, .back-to-top:hover { transform: scale(1.06); }
+}
 .button-dark-outline { border-color: #745559; }
 .button-dark-outline:hover { color: var(--paper); background: var(--wine); }
 
