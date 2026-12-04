@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://studio-yalakovoy-omsk.vibrantbagel16.chatgpt.site/sitemap.xml
+Sitemap: https://antikudri.vercel.app/sitemap.xml

@@ -12,9 +12,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Prata&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="intro.js" defer></script>
   <script src="gallery.js" defer></script>
 </head>
 <body>
+  <dialog class="salon-intro" aria-label="Загрузка сайта ANTIKUDRI" data-stage="0">
+    <div class="salon-intro-layout" tabindex="-1" autofocus>
+      <div class="salon-intro-picture" aria-hidden="true">
+        <video class="salon-film" width="640" height="960" muted playsinline preload="none"></video>
+      </div>
+      <div class="salon-intro-copy">
+        <p class="salon-intro-brand">ANTIKUDRI</p>
+        <p class="salon-intro-title" aria-hidden="true">Подготовка волос</p>
+        <div class="salon-intro-meter" role="progressbar" aria-label="Загрузка сайта" aria-valuenow="0">
+          <div class="salon-intro-track" aria-hidden="true"></div>
+          <span class="salon-intro-percent" aria-hidden="true">0%</span>
+        </div>
+        <button class="salon-intro-skip" type="button">Пропустить</button>
+      </div>
+    </div>
+  </dialog>
   <a class="skip" href="#main">К содержанию</a>
   <header class="header" id="top">
     <div class="wrap header-inner">
