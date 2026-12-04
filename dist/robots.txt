@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://antikudri.vercel.app/sitemap.xml
