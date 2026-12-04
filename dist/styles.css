@@ -21,6 +21,103 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.15; }
 .skip { position: fixed; top: .7rem; left: .7rem; transform: translateY(-200%); z-index: 3; background: var(--paper); padding: .6rem 1rem; }
 .skip:focus { transform: none; }
 
+.salon-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 3rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: #291319;
+  color: var(--paper);
+  isolation: isolate;
+  transition: opacity .32s ease;
+}
+.salon-intro[open] { display: grid; align-items: safe center; }
+.salon-intro::backdrop { background: transparent; }
+html:has(.salon-intro[open]) { overflow: hidden; }
+.salon-intro.is-leaving { opacity: 0; }
+.salon-intro::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 29% 42%, #754451, transparent 70%);
+}
+.salon-intro-layout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 22rem);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2.5rem, 8vw, 7rem);
+}
+.salon-intro-layout:focus { outline: none; }
+.salon-intro-picture {
+  position: relative;
+  width: min(23rem, 42vw, 49dvh);
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: #47252f;
+  border: 1px solid #ffddc680;
+  border-radius: 1.4rem;
+  box-shadow: 0 1.25rem 5rem #1c0c1366;
+}
+.salon-film { display: block; width: 100%; height: 100%; }
+.salon-intro-brand {
+  margin-bottom: 1rem;
+  font-size: .88rem;
+  letter-spacing: .22em;
+  color: var(--accent);
+}
+.salon-intro-title {
+  min-height: 2.3em;
+  font: clamp(1.9rem, 4vw, 3.2rem)/1.15 var(--display);
+}
+.salon-intro-meter { display: flex; align-items: center; gap: .9rem; margin-top: 1rem; }
+.salon-intro-track {
+  flex: 1;
+  overflow: hidden;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffddc644;
+}
+.salon-intro-track::after {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+  transition: transform .12s linear;
+}
+.salon-intro-percent { min-width: 3ch; text-align: right; font-variant-numeric: tabular-nums; }
+.salon-intro-skip {
+  margin-top: .8rem;
+  padding: .5rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+@media (width <= 39rem) and (orientation: portrait), (width <= 29rem) {
+  .salon-intro-layout { grid-template-columns: minmax(0, 19rem); justify-items: center; gap: 1.25rem; }
+  .salon-intro-picture { width: min(100%, 15rem, 33dvh); }
+  .salon-intro-copy { width: 100%; text-align: center; }
+  .salon-intro-brand { margin-bottom: .65rem; }
+  .salon-intro-meter { margin-top: .45rem; }
+  .salon-intro-skip { margin-top: .45rem; }
+}
+
 .header, .hero, .footer { background: var(--wine); color: var(--paper); }
 .header-inner, .footer-inner { min-height: 5.3rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
 .header-inner { border-bottom: 1px solid #ffffff32; }
